@@ -4,7 +4,6 @@
 #include <time.h>
 
 #define MAX 100
-#define stampf printf
 
 typedef struct dipendente
 {
@@ -23,10 +22,12 @@ int main(void)
     Dipendenti *head;
     srand(time(NULL));
 
+    //CREAZIONE NODI
     n1 = creaDipendente("Vaston", 35);
     n2 = creaDipendente("Bergese", 42);
     n3 = creaDipendente("Revello", 28);
 
+    //COLLEGAMENTI NODI
     n1->next = n2;
     n2->next = n3;
     n3->next = null;
@@ -61,10 +62,14 @@ void stampaLista(Dipendenti *head)
 {
     Dipendenti *pizda = head;
     if(head==NULL)
-        printf("Lista vuota!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n");
+        printf("Lista vuota!!\n");
     else{
         printf("Lista dipendenti\n");
         printf("Matr.\tCognome\t\tEta'\n");
-        while(pizda != NULL)
+        while(pizda != NULL){
+            printf("%s\t%s\t\t%d\n", 
+                    pizda->matricola, pizda->cognome, pizda->eta);
+            pizda = pizda->next;
+        }
     }
 }
