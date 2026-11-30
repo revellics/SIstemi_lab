@@ -1,10 +1,16 @@
+#pragma region Codice
+#pragma region Includes
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#pragma endregion
 
+#pragma region Define
 #define MAX 100
+#pragma endregion
 
+#pragma region Struct
 typedef struct dipendente
 {
     int matricola;
@@ -12,8 +18,9 @@ typedef struct dipendente
     int eta;
     struct dipendente *next;
 }Dipendenti;
+#pragma endregion
 
-
+#pragma region Dichiarazione_Fuzioni
 Dipendenti * addOnHead(Dipendenti* head, char cogn[], int eta);
 Dipendenti * addOnTail(Dipendenti* head, char cogn[], int eta);
 Dipendenti * addByPos(Dipendenti* head, char cogn[], int eta, int pos);
@@ -21,7 +28,10 @@ Dipendenti * delByPos(dipendenti* head, int pos);
 Dipendenti * creaDipendente(char cogn[], int eta);
 void ShowList(Dipendenti* head);
 int contaNodi(Dipendenti* head);
+void freeList(Dipendenti* head);
+#pragma endregion
 
+#pragma region Main
 int main(void){
     Dipendenti* testa = NULL;
     srand(time(NULL));
@@ -52,10 +62,49 @@ int main(void){
     //cancella in posizione
     testa = delByPos(testa, 1);
     ShowList(testa);
+    
+    freeList(&testa);
+    ShowList(testa);
+
 
     return 0;
 }
+#pragma endregion
 
+#pragma region Delete
+Dipendenti * delByPos(dipendenti* head, int pos)
+{
+    Dipendenti *pAtt, *pPrec;
+    if(pos<1)
+        printf("Posizione non valida");
+    if(pos == 1){
+        pAtt = head;
+        head = head->next;
+        free(pAtt);
+    }
+    else{
+        pPrec = head;
+        for(int i=1;i<pos-1;i++)
+            pPrec = pPrec->next;
+        pAtt = pPrec->next;
+        pPrec->next=pAtt->next;
+        free(pAtt);
+    }
+    return head;
+}
+
+void freeList(Dipendenti ** head)
+{
+    Dipendenti *prox;
+    while(*head != NULL){
+        prox = (*head)->next;
+        free(*head);
+        *head = prox;
+    }
+}
+#pragma endregion
+
+#pragma region Aggiungi
 Dipendenti * addByPos(Dipendenti* head, char cogn[], int eta, int pos)
 {
     Dipendenti *new, *pizda;
@@ -105,7 +154,9 @@ Dipendenti * addOnTail(Dipendenti* haed, char cogn[], int eta)
 
     return head;
 }
+#pragma endregion
 
+#pragma region Funzioni_Iniziali
 Dipendenti* creaDipendente(char cogn[], int eta)
 {
     Dipendenti* nodo;
@@ -154,3 +205,5 @@ int contaNodi(Dipendenti* head)
 
     return cnt;
 }
+#pragma endregion
+#pragma endregion Codice

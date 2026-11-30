@@ -1,0 +1,143 @@
+#pragma region Codice
+#pragma region Includes
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#pragma endregion
+
+#pragma region Define
+#define MAX 100
+#pragma endregion
+
+#pragma region Struct
+typedef struct dipendente
+{
+    int matricola;
+    char cognome[MAX];
+    int eta;
+    struct dipendente *next;
+}Dipendenti;
+#pragma endregion
+
+#pragma region Dichiarazione_Fuzioni
+Dipendenti * addOnTail(Dipendenti* head, char cogn[], int eta);
+Dipendenti * creaDipendente(char cogn[], int eta);
+void ShowList(Dipendenti* head);
+int contaNodi(Dipendenti* head);
+void freeList(Dipendenti* head);
+//NUOVI
+Dipendenti * PosizionaNodo(Dipendenti * head, int pos);
+Dipendenti * OrdinaSelezioneCognome(Dipendenti * head);
+Dipendenti * mergeListe(Dipendenti * l1, Dipendenti * l2);
+Dipendenti * spostaDipendentiEtaMaggiore(Dipendenti ** listaPrincipale, int );
+
+#pragma endregion
+
+#pragma region Main
+int main(void){
+    Dipendenti* testa = NULL;
+
+    srand(time(NULL));
+
+    return 0;
+}
+#pragma endregion
+
+void freeList(Dipendenti ** head)
+{
+    Dipendenti *prox;
+    while(*head != NULL){
+        prox = (*head)->next;
+        free(*head);
+        *head = prox;
+    }
+}
+
+Dipendenti * OrdinaSelezioneCognome(Dipendenti * head){
+    int i.j;
+    int posMin;
+    int len = contaNodi(head);
+    for(i=0;i<len-1;i++){
+        posMin=i;
+        for(j=i+1;j<len;j++){
+            if(v[posMin]>v[j])
+                posMin=j;
+        }
+        if(posMin!=i){
+                
+        }
+    }
+}
+
+#pragma region Aggiungi
+
+Dipendenti * addOnTail(Dipendenti* haed, char cogn[], int eta)
+{
+    Dipendenti *new = creaDipendente(cogn, eta);
+    Dipendenti *pizda;
+
+    if(head == NULL)
+        head = new
+    else{
+        pizda = head;
+        while(pizda->next != NULL)
+            pizda = pizda-> next;
+        pizda->next = new;
+    }
+
+    return head;
+}
+#pragma endregion
+
+#pragma region Funzioni_Iniziali
+Dipendenti* creaDipendente(char cogn[], int eta)
+{
+    Dipendenti* nodo;
+    char matr[4];
+    int i;
+
+    for(i = 0; i < 2; i++)
+        matr[i] = 'A'+(rand() % ('Z' - 'A' + 1));
+    for(i = 2; i < 4; i++)
+        matr[i] = '0' + rand() % 10;
+    matr[4] = '\0';
+
+    nodo = (Dipendenti*) malloc(sizeof(Dipendenti));
+    strcpy(noodo->matricola, matr);
+    strcpy(noodo->cognome, cogn);
+    nodo->eta = eta;
+    nodo->next = NULL;
+
+    return nodo;
+}
+
+void ShowList(Dipendenti* head)
+{
+    Dipendenti *pizda = head;
+    if(head==NULL)
+        printf("Lista vuota!!\n");
+    else{
+        printf("Lista dipendenti\n");
+        printf("Matr.\tCognome\t\tEta'\n");
+        while(pizda != NULL){
+            printf("%s\t%s\t\t%d\n", 
+                    pizda->matricola, pizda->cognome, pizda->eta);
+            pizda = pizda->next;
+        }
+    }
+}
+
+int contaNodi(Dipendenti* head)
+{
+    int cnt = 0;
+    
+    while(head != NULL){
+        cont++;
+        head -> head.next;
+    }
+
+    return cnt;
+}
+#pragma endregion
+#pragma endregion Codice
